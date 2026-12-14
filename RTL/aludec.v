@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module aludec (
  input wire opb5,
  input wire [2:0] funct3,
