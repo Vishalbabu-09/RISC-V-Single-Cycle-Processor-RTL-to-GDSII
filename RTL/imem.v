@@ -9,5 +9,5 @@ module imem (
         $readmemh("riscvtest.txt", RAM);
     end
 
-    assign rd = RAM[a[31:2]]; // word-aligned instruction address
+    assign rd = RAM[a[31:2]]; // word aligned
 endmodule
