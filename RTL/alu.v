@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module alu (
  input wire [31:0] a, b,
  input wire [2:0] ALUControl,
