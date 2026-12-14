@@ -1,73 +1,59 @@
-# RTL-to-GDSII Implementation of a 32-bit Single-Cycle RISC-V Processor
+# 32-bit Single-Cycle RISC-V Processor — RTL-to-GDSII
 
-A course project documenting the RTL implementation, functional-verification flow, logic synthesis and physical-design implementation of a 32-bit single-cycle RISC-V processor using Verilog HDL and Cadence EDA tools.
+This project implements a 32-bit, single-cycle RISC-V processor in Verilog HDL and documents its implementation from RTL simulation through synthesis and physical design.
 
-## Project overview
+The design was developed and verified using Cadence NCLaunch, Genus and Innovus in a 90 nm GPDK technology environment.
 
-The design is a 32-bit single-cycle RISC-V processor organised into a controller and datapath. The datapath includes the program counter, adders, register file, immediate-extension logic, ALU and multiplexers. The top-level wrapper connects the processor core to instruction and data-memory models.
+## Processor architecture
 
-The project report documents an RTL-to-GDSII implementation study in a 90 nm GPDK technology setup, including functional simulation, Genus synthesis, and Innovus floorplanning, power planning, placement, clock-tree synthesis, routing, timing analysis and connectivity verification.
+The processor is built from a controller and datapath. Its main blocks include the program counter, instruction decoder, register file, immediate-generation unit, ALU, adders and multiplexers. The top-level module connects the processor to instruction and data memory models.
 
-## Tools and technologies
+The Verilog source is in [RTL/](RTL/), and the simulation testbench is in [TB/testbench.v](TB/testbench.v). The instruction-memory program is provided in [Simulation/riscvtest.txt](Simulation/riscvtest.txt).
 
-- Verilog HDL
-- Cadence NCLaunch — RTL simulation and functional verification
-- Cadence Genus — logic synthesis and technology mapping
-- Cadence Innovus — physical-design implementation
-- 90 nm GPDK technology context
-
-## Architecture and RTL modules
-
-| File | Function |
+| RTL file | Description |
 |---|---|
-| `RTL/top.v` | System wrapper connecting processor core and memories |
-| `RTL/riscvsingle.v` | Single-cycle processor core |
-| `RTL/datapath.v` | PC logic, register file, immediate generation, ALU and write-back |
-| `RTL/controller.v` | Main/ALU decoder integration and control-signal generation |
-| `RTL/maindec.v` | Main instruction decoder |
-| `RTL/aludec.v` | ALU operation decoder |
-| `RTL/alu.v` | Arithmetic/logic operations and zero flag |
-| `RTL/regfile.v` | 32-entry register file with two read ports and one write port |
-| `RTL/extend.v` | I-, S-, B- and J-type immediate extension |
-| `RTL/adder.v` | 32-bit adder |
-| `RTL/mux2.v`, `RTL/mux3.v` | Two- and three-input multiplexers |
-| `RTL/flopr.v`, `RTL/flopenr.v` | Resettable register and resettable enabled register |
-| `RTL/imem.v`, `RTL/dmem.v` | Instruction- and data-memory models |
-
-The testbench is in `TB/testbench.v`. The instruction-memory contents transcribed from the supplied `riscvtest.png` source screenshot are in `Simulation/riscvtest.txt`.
+| `top.v` | Top-level processor and memory connections |
+| `riscvsingle.v` | Single-cycle processor core |
+| `datapath.v` | Program-counter, register-file, ALU and write-back datapath |
+| `controller.v` | Control-signal generation |
+| `maindec.v`, `aludec.v` | Main and ALU instruction decoders |
+| `alu.v` | Arithmetic and logic operations |
+| `regfile.v` | Register file |
+| `extend.v` | Immediate generation |
+| `adder.v`, `mux2.v`, `mux3.v` | Datapath arithmetic and selection blocks |
+| `flopr.v`, `flopenr.v` | Sequential elements |
+| `imem.v`, `dmem.v` | Instruction and data memory models |
 
 ## Functional verification
 
-The NCLaunch testbench applies reset, generates a 10 ns clock period and checks data-memory write behaviour. The expected success condition shown in the source screenshot is a write of decimal **25** to address **100**. The testbench also checks for an unexpected write at address **96**.
+Functional verification was carried out in Cadence NCLaunch using the project testbench. The test checks the processor's data-memory write behaviour: the expected result is decimal **25** written to address **100**, with an unexpected write to address **96** flagged as an error.
 
-The project archive includes screenshots named `functionalverification.png` and `Postsyn FV.png`. The editable testbench and instruction-memory program are provided as source files. An automated Icarus Verilog run compiles the complete RTL hierarchy and passes the expected write check: `Simulation succeeded: Wrote 25 to address 100`. The original Cadence environment has not been rerun as part of this repository check.
+The testbench and instruction-memory program are included as editable source files. Screenshots of the verification run are in [FV_Results/](FV_Results/).
 
-## Automated RTL check
+## Synthesis and physical design
 
-A GitHub Actions workflow at `.github/workflows/rtl-simulation.yml` installs Icarus Verilog, compiles all RTL modules with the testbench, runs the simulation and checks for the expected memory write. The latest completed run passed. [View the workflow run](https://github.com/Vishalbabu-09/RISC-V-Single-Cycle-Processor-RTL-to-GDSII/actions/workflows/rtl-simulation.yml).
+Logic synthesis was performed in Cadence Genus. The resulting netlist was taken into Cadence Innovus for floorplanning, power planning, standard-cell placement, clock-tree synthesis, routing and final layout generation.
 
-## ASIC implementation flow
-
-1. RTL hierarchy and Verilog implementation
-2. Functional simulation using Cadence NCLaunch
-3. Logic synthesis and technology mapping using Cadence Genus
-4. Floorplanning and power planning using Cadence Innovus
-5. Standard-cell placement
-6. Clock Tree Synthesis (CTS)
-7. Routing
-8. Setup/hold timing and connectivity analysis
-9. Final layout and GDSII streamout configuration
+The implementation evidence is organised by stage:
+- [Synthesis](Synthesis/README.md)
+- [Floorplanning](Physical_Design/Floorplanning/)
+- [Power planning](Physical_Design/Power_Planning/)
+- [Placement](Physical_Design/Placement/)
+- [Clock-tree synthesis](Physical_Design/Clock_Tree_Synthesis/)
+- [Routing](Physical_Design/Routing/)
+- [Final layout and GDS](Physical_Design/Final_Layout/)
+- [Timing analysis](Timing_Analysis/README.md)
 
 ## Reported implementation results
 
-These values are transcribed from the submitted project report and tool screenshots. They are **reported project results**, not a fresh rerun from this GitHub repository.
+The following values are recorded in the project reports and Cadence result screenshots.
 
-| Metric | Reported value |
+| Metric | Result |
 |---|---:|
 | Technology | 90 nm GPDK |
 | Clock period / target frequency | 10 ns / 100 MHz |
 | Genus mapped cell count | 3,388 |
-| Genus cell area | 38,486.850 (library-reported units; unit not specified) |
+| Genus cell area | 38,486.850 (library-reported units) |
 | Genus total power | 3.37072 mW |
 | Displayed Genus setup-path slack | +1.550 ns |
 | Pre-CTS setup WNS | -3.565 ns |
@@ -76,42 +62,35 @@ These values are transcribed from the submitted project report and tool screensh
 | Post-CTS hold WNS | +0.037 ns |
 | Post-route setup WNS | -0.077 ns |
 | Post-route hold WNS | +0.040 ns |
-| Separate final sign-off setup WNS | -0.004 ns |
+| Final sign-off setup WNS | -0.004 ns |
 | Final sign-off setup TNS | -0.081 ns |
 | Final sign-off hold WNS | +0.040 ns |
 | Connectivity verification | 0 violations, 0 warnings |
 
-### Timing interpretation
+### Timing result
 
-The post-route setup result (-0.077 ns) and the final sign-off setup result (-0.004 ns) are from separate reports/runs; the report does not establish them as consecutive stages of one optimisation sequence. The final sign-off report records 34 overall setup violations. Its register-to-register path group has WNS +0.668 ns and zero violations. Hold timing passes in the final sign-off report, but overall setup timing is **not fully closed**. Therefore, 100 MHz is the applied target, not a fully signed-off maximum operating frequency.
+The post-route setup report and the final sign-off setup report are from separate reports/runs. The final sign-off report records 34 overall setup violations, while the register-to-register path group has a WNS of +0.668 ns with zero violations. Hold timing passes in the final sign-off report. Overall setup timing is not fully closed; 100 MHz is the applied clock target, not a demonstrated maximum operating frequency. More detail is available in [Timing_Analysis/README.md](Timing_Analysis/README.md).
 
-See `Timing_Analysis/README.md` for the stage-by-stage observations.
+## Automated simulation check
 
-## Evidence included in the supplied project archive
+A GitHub Actions workflow also compiles the Verilog RTL and testbench with Icarus Verilog and checks the expected memory write. This is an additional automated check alongside the Cadence-based project verification. See the [workflow](.github/workflows/rtl-simulation.yml).
 
-The uploaded `RISC-V_100MHz.zip` contains screenshots for the RTL source, verification, synthesis, physical-design stages and timing. Their original filenames are indexed in `Images/README.md`. The screenshots are useful evidence of the reported work; they are distinct from the editable Verilog source files.
-
-## Repository structure
+## Repository layout
 
 ```text
-.
-├── RTL/                 # Individual Verilog source files
-├── TB/                  # Verilog testbench
-├── Simulation/          # Instruction-memory hex program
-├── FV_Results/          # Functional-verification evidence
-├── Synthesis/           # Genus synthesis evidence
-├── Physical_Design/     # Innovus implementation stages
-├── Timing_Analysis/     # Setup/hold timing observations
-├── Reports/             # Native tool reports, when available
-├── Constraints/         # Constraint evidence and SDC notes
-├── Images/              # Screenshot inventory and architecture images
-└── Documentation/       # Project report and references
+RTL/                         Verilog design modules
+TB/                          Simulation testbench
+Simulation/                  Instruction-memory program
+FV_Results/                  Functional-verification screenshots
+Synthesis/                   Genus synthesis screenshots and notes
+Physical_Design/             Innovus implementation screenshots
+Timing_Analysis/              Setup, hold and connectivity results
+Constraints/                 Clock constraint
+Reports/                     Report directory and notes
+Documentation/               Project report and references
+Images/                      Screenshot inventory
 ```
 
 ## References
 
-See [Documentation/References.md](Documentation/References.md) for the academic and tool references.
-
-## Notes and limitations
-- The supplied archive includes the instruction-memory image, now transcribed into `Simulation/riscvtest.txt`.
-- No open-source licence is applied because source provenance and redistribution permissions have not been established.
+See [Documentation/References.md](Documentation/References.md) for the book and Cadence tool references used in the project. The referenced textbook is not included in this repository.
