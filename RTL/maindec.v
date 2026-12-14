@@ -1,14 +1,9 @@
 timescale 1ns / 1ps
 module maindec (
-    input  wire [6:0] op,
+    input wire [6:0] op,
     output wire [1:0] ResultSrc,
-    output wire       MemWrite,
-    output wire       Branch,
-    output wire       ALUSrc,
-    output wire       RegWrite,
-    output wire       Jump,
-    output wire [1:0] ImmSrc,
-    output wire [1:0] ALUOp
+    output wire MemWrite, Branch, ALUSrc, RegWrite, Jump,
+    output wire [1:0] ImmSrc, ALUOp
 );
     reg [10:0] controls;
     assign {RegWrite, ImmSrc, ALUSrc, MemWrite, ResultSrc, Branch, ALUOp, Jump} = controls;
