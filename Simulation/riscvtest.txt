@@ -1,0 +1,3 @@
+// Placeholder only: the report identifies this file as the instruction-memory image,
+// but the complete hexadecimal contents are not reproduced in the report text.
+// Replace this file with the exact riscvtest.txt used for the reported simulation.
