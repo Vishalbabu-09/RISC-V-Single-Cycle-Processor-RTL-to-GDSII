@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module controller (
  input wire [6:0] op,
  input wire [2:0] funct3,
