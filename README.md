@@ -2,8 +2,6 @@
 
 A course project documenting the RTL implementation, functional-verification flow, logic synthesis and physical-design implementation of a 32-bit single-cycle RISC-V processor using Verilog HDL and Cadence EDA tools.
 
-> **Source and verification note:** The supplied archive contained screenshots of the Verilog modules and the hexadecimal instruction-memory program. The editable RTL files in this repository were transcribed/reconstructed from those screenshots. The current RTL and testbench compile and pass the expected memory-write simulation using Icarus Verilog in GitHub Actions. This is an independent functional check, not a rerun of the original Cadence NCLaunch/Genus/Innovus flow.
-
 ## Project overview
 
 The design is a 32-bit single-cycle RISC-V processor organised into a controller and datapath. The datapath includes the program counter, adders, register file, immediate-extension logic, ALU and multiplexers. The top-level wrapper connects the processor core to instruction and data-memory models.
