@@ -1,0 +1,35 @@
+name: Verilog RTL Simulation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile RTL and testbench
+        run: |
+          mkdir -p build
+          iverilog -g2012 -Wall -s testbench -o build/riscv_sim \
+            RTL/adder.v RTL/alu.v RTL/aludec.v RTL/controller.v \
+            RTL/datapath.v RTL/dmem.v RTL/extend.v RTL/flopenr.v \
+            RTL/flopr.v RTL/imem.v RTL/maindec.v RTL/mux2.v RTL/mux3.v \
+            RTL/regfile.v RTL/riscvsingle.v RTL/top.v TB/testbench.v
+
+      - name: Run simulation and check expected result
+        run: |
+          set -o pipefail
+          vvp build/riscv_sim | tee build/simulation.log
+          grep -q "Simulation succeeded: Wrote 25 to address 100" build/simulation.log
