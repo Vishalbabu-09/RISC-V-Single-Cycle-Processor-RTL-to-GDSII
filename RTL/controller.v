@@ -4,7 +4,7 @@ module controller (
     input  wire [2:0] funct3,
     input  wire       funct7b5,
     input  wire       Zero,
-    output wire       ResultSrc,
+    output wire [1:0] ResultSrc,
     output wire       MemWrite,
     output wire       PCSrc,
     output wire       ALUSrc,
