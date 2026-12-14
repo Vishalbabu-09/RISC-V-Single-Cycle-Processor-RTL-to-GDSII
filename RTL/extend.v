@@ -1,8 +1,8 @@
 timescale 1ns / 1ps
 module extend (
-    input  wire [31:7] instr,
-    input  wire [1:0]  immsrc,
-    output reg  [31:0] immext
+    input wire [31:7] instr,
+    input wire [1:0] immsrc,
+    output reg [31:0] immext
 );
     always @(*) begin
         case (immsrc)
