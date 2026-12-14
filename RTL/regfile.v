@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module regfile (
  input wire clk, reset, we3,
  input wire [4:0] a1, a2, a3,
