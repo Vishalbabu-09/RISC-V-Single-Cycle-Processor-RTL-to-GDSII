@@ -24,6 +24,20 @@ The Verilog source is in [RTL/](RTL/), and the simulation testbench is in [TB/te
 | `flopr.v`, `flopenr.v` | Sequential elements |
 | `imem.v`, `dmem.v` | Instruction and data memory models |
 
+## Implemented instruction subset
+
+The RTL currently implements this subset of the RISC-V base integer instructions:
+
+| Instruction group | Implemented operations |
+|---|---|
+| Register-register | ADD, SUB, AND, OR, SLT |
+| Immediate arithmetic/logic | ADDI, ANDI, ORI, SLTI |
+| Load/store | LW, SW |
+| Branch | BEQ |
+| Jump | JAL |
+
+This is a teaching-oriented subset, not a complete RV32I implementation. Instructions such as BNE, BLT, BGE, JALR, shifts, unsigned comparisons, byte/halfword memory accesses and the U-type instructions are not implemented in the current decoder/ALU.
+
 ## Functional verification
 
 Functional verification was carried out in Cadence NCLaunch using the project testbench. The test checks the processor's data-memory write behaviour: the expected result is decimal **25** written to address **100**, with an unexpected write to address **96** flagged as an error.
@@ -92,6 +106,12 @@ Reports/                     Report directory and notes
 Documentation/               Project references and notes
 Images/                      Screenshot inventory
 ```
+
+## Scope and files not included
+
+The repository contains RTL, a testbench, screenshots and the clock constraint. It does not currently include the native Cadence project database, proprietary technology libraries/PDK files, full native timing reports, or a binary GDSII streamout. The final-layout and GDS screenshots are visual evidence only; they are not the GDSII design file.
+
+The functional testbench checks the supplied directed program's expected memory write. It should not be interpreted as exhaustive verification of every implemented instruction or full ISA compliance.
 
 ## References
 
