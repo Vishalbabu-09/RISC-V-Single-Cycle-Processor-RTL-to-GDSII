@@ -2,7 +2,7 @@
 
 A course project documenting the RTL implementation, functional-verification flow, logic synthesis and physical-design implementation of a 32-bit single-cycle RISC-V processor using Verilog HDL and Cadence EDA tools.
 
-> **Source and verification note:** The supplied archive contained screenshots of the Verilog modules and the hexadecimal instruction-memory program. The editable RTL files in this repository were transcribed/reconstructed from those screenshots. They have not yet been re-run in the original Cadence environment; treat them as reconstructed source pending compilation and simulation against the original project setup.
+> **Source and verification note:** The supplied archive contained screenshots of the Verilog modules and the hexadecimal instruction-memory program. The editable RTL files in this repository were transcribed/reconstructed from those screenshots. The current RTL and testbench compile and pass the expected memory-write simulation using Icarus Verilog in GitHub Actions. This is an independent functional check, not a rerun of the original Cadence NCLaunch/Genus/Innovus flow.
 
 ## Project overview
 
@@ -42,7 +42,11 @@ The testbench is in `TB/testbench.v`. The instruction-memory contents transcribe
 
 The NCLaunch testbench applies reset, generates a 10 ns clock period and checks data-memory write behaviour. The expected success condition shown in the source screenshot is a write of decimal **25** to address **100**. The testbench also checks for an unexpected write at address **96**.
 
-The project archive includes screenshots named `functionalverification.png` and `Postsyn FV.png`. The editable testbench and instruction-memory program are provided as source files, but the reconstructed design still requires a fresh run in the original Cadence setup before it can be labelled independently re-verified.
+The project archive includes screenshots named `functionalverification.png` and `Postsyn FV.png`. The editable testbench and instruction-memory program are provided as source files. An automated Icarus Verilog run compiles the complete RTL hierarchy and passes the expected write check: `Simulation succeeded: Wrote 25 to address 100`. The original Cadence environment has not been rerun as part of this repository check.
+
+## Automated RTL check
+
+A GitHub Actions workflow at `.github/workflows/rtl-simulation.yml` installs Icarus Verilog, compiles all RTL modules with the testbench, runs the simulation and checks for the expected memory write. The latest completed run passed. [View the workflow run](https://github.com/Vishalbabu-09/RISC-V-Single-Cycle-Processor-RTL-to-GDSII/actions/workflows/rtl-simulation.yml).
 
 ## ASIC implementation flow
 
