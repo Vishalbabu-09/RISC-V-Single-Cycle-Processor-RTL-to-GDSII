@@ -1,6 +1,6 @@
 # Timing analysis
 
-Timing values are stage- and report-specific; do not present them as one continuous optimisation sequence.
+The report contains results from multiple implementation reports/runs. They must not be represented as one continuous optimisation sequence.
 
 | Stage/report | Setup WNS | Hold WNS | Observation |
 |---|---:|---:|---|
@@ -11,4 +11,6 @@ Timing values are stage- and report-specific; do not present them as one continu
 | Post-route | -0.077 ns | +0.040 ns | 64 setup violations; zero hold violations |
 | Separate final sign-off report | -0.004 ns | +0.040 ns | 34 overall setup violations; zero hold violations |
 
-The final sign-off report also records setup TNS = -0.081 ns and register-to-register setup WNS = +0.668 ns with zero violations. Overall setup timing is not fully closed. The report treats post-route and final sign-off values as separate runs.
+The final sign-off report also records setup TNS = -0.081 ns and register-to-register setup WNS = +0.668 ns with zero violations. Overall setup timing is therefore not fully closed. The report identifies the post-route and final sign-off values as separate runs.
+
+Relevant screenshots in the supplied archive: `prectsSETUP.png`, `prectsHOLD.png`, `setupafterprects.png`, `holdaftercts.png`, `postroutesetup.png`, `postroutehold.png`, `signoff timing.png` and `connectivityverify.png`.
