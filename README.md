@@ -2,49 +2,47 @@
 
 A course project documenting the RTL implementation, functional-verification flow, logic synthesis and physical-design implementation of a 32-bit single-cycle RISC-V processor using Verilog HDL and Cadence EDA tools.
 
-> **Project status:** RTL files in this repository are reconstructed from the source-code figures in the accompanying project report. They are a working transcription in progress and must be independently compiled and verified against the original reference implementation before being treated as a verified release. The original instruction-memory image and native Cadence run files were not supplied as separate source files.
+> **Source and verification note:** The supplied archive contained screenshots of the Verilog modules and the hexadecimal instruction-memory program. The editable RTL files in this repository were transcribed/reconstructed from those screenshots. They have not yet been re-run in the original Cadence environment; treat them as reconstructed source pending compilation and simulation against the original project setup.
 
 ## Project overview
 
-The processor is organised around a controller and datapath. The datapath includes the program counter, adders, register file, immediate-extension logic, ALU and multiplexers. The system wrapper connects the processor core to instruction and data-memory models.
+The design is a 32-bit single-cycle RISC-V processor organised into a controller and datapath. The datapath includes the program counter, adders, register file, immediate-extension logic, ALU and multiplexers. The top-level wrapper connects the processor core to instruction and data-memory models.
 
-The project report documents the ASIC flow using a 90 nm GPDK technology setup, from RTL simulation and synthesis through floorplanning, power planning, placement, clock-tree synthesis, routing, timing analysis and final layout/streamout configuration.
+The project report documents an RTL-to-GDSII implementation study in a 90 nm GPDK technology setup, including functional simulation, Genus synthesis, and Innovus floorplanning, power planning, placement, clock-tree synthesis, routing, timing analysis and connectivity verification.
 
-## Design architecture
+## Tools and technologies
 
-- **Processor:** 32-bit single-cycle RISC-V
-- **RTL language:** Verilog HDL
-- **Technology context:** 90 nm GPDK
-- **Clock constraint:** 10 ns (100 MHz target)
-- **Simulation:** Cadence NCLaunch
-- **Synthesis:** Cadence Genus
-- **Physical design:** Cadence Innovus
+- Verilog HDL
+- Cadence NCLaunch — RTL simulation and functional verification
+- Cadence Genus — logic synthesis and technology mapping
+- Cadence Innovus — physical-design implementation
+- 90 nm GPDK technology context
 
-### RTL module overview
+## Architecture and RTL modules
 
-| Module | Responsibility |
+| File | Function |
 |---|---|
-| `top` | System wrapper connecting the core and memories |
-| `riscvsingle` | Processor core; connects controller and datapath |
-| `controller` | Combines main and ALU decoding; derives PC source control |
-| `maindec` | Generates instruction-level control signals |
-| `aludec` | Selects ALU operation from opcode/function fields |
-| `datapath` | PC logic, register file, immediate generation, ALU and write-back |
-| `alu` | Arithmetic/logic operations and zero indication |
-| `regfile` | 32 × 32-bit register bank with two reads and one write |
-| `extend` | I-, S-, B- and J-type immediate extension |
-| `adder` | 32-bit addition |
-| `mux2`, `mux3` | Two- and three-input bus selection |
-| `flopr`, `flopenr` | Resettable register and resettable enable register |
-| `imem`, `dmem` | Instruction- and data-memory models |
+| `RTL/top.v` | System wrapper connecting processor core and memories |
+| `RTL/riscvsingle.v` | Single-cycle processor core |
+| `RTL/datapath.v` | PC logic, register file, immediate generation, ALU and write-back |
+| `RTL/controller.v` | Main/ALU decoder integration and control-signal generation |
+| `RTL/maindec.v` | Main instruction decoder |
+| `RTL/aludec.v` | ALU operation decoder |
+| `RTL/alu.v` | Arithmetic/logic operations and zero flag |
+| `RTL/regfile.v` | 32-entry register file with two read ports and one write port |
+| `RTL/extend.v` | I-, S-, B- and J-type immediate extension |
+| `RTL/adder.v` | 32-bit adder |
+| `RTL/mux2.v`, `RTL/mux3.v` | Two- and three-input multiplexers |
+| `RTL/flopr.v`, `RTL/flopenr.v` | Resettable register and resettable enabled register |
+| `RTL/imem.v`, `RTL/dmem.v` | Instruction- and data-memory models |
+
+The testbench is in `TB/testbench.v`. The instruction-memory contents transcribed from the supplied `riscvtest.png` source screenshot are in `Simulation/riscvtest.txt`.
 
 ## Functional verification
 
-The report describes an NCLaunch testbench that generates a clock, applies reset and checks observed data-memory writes. One documented expected condition is a write of decimal value **25** to byte address **100**.
+The NCLaunch testbench applies reset, generates a 10 ns clock period and checks data-memory write behaviour. The expected success condition shown in the source screenshot is a write of decimal **25** to address **100**. The testbench also checks for an unexpected write at address **96**.
 
-The report identifies the instruction-memory image as `riscvtest.txt`, but its complete hexadecimal contents are not available as editable text in the report. The repository currently includes a clearly marked placeholder rather than invented program data. Consequently, the reconstructed testbench is not yet independently reproducible from this repository alone.
-
-Functional-verification screenshots and additional evidence belong in [FV_Results](FV_Results/).
+The project archive includes screenshots named `functionalverification.png` and `Postsyn FV.png`. The editable testbench and instruction-memory program are provided as source files, but the reconstructed design still requires a fresh run in the original Cadence setup before it can be labelled independently re-verified.
 
 ## ASIC implementation flow
 
@@ -58,18 +56,16 @@ Functional-verification screenshots and additional evidence belong in [FV_Result
 8. Setup/hold timing and connectivity analysis
 9. Final layout and GDSII streamout configuration
 
-Stage-specific evidence should be placed in [Synthesis](Synthesis/), [Physical_Design](Physical_Design/), [Timing_Analysis](Timing_Analysis/) and [Reports](Reports/).
+## Reported implementation results
 
-## Reported results
-
-The following values are transcribed from the submitted project report. They are **report-derived observations**, not a fresh tool rerun performed from this GitHub repository.
+These values are transcribed from the submitted project report and tool screenshots. They are **reported project results**, not a fresh rerun from this GitHub repository.
 
 | Metric | Reported value |
 |---|---:|
 | Technology | 90 nm GPDK |
-| Clock period / target | 10 ns / 100 MHz |
+| Clock period / target frequency | 10 ns / 100 MHz |
 | Genus mapped cell count | 3,388 |
-| Genus cell area | 38,486.850 library-reported units (unit not printed) |
+| Genus cell area | 38,486.850 (library-reported units; unit not specified) |
 | Genus total power | 3.37072 mW |
 | Displayed Genus setup-path slack | +1.550 ns |
 | Pre-CTS setup WNS | -3.565 ns |
@@ -83,11 +79,15 @@ The following values are transcribed from the submitted project report. They are
 | Final sign-off hold WNS | +0.040 ns |
 | Connectivity verification | 0 violations, 0 warnings |
 
-### Timing interpretation and limitation
+### Timing interpretation
 
-The post-route setup WNS (-0.077 ns) and the final sign-off setup WNS (-0.004 ns) are from **separate reports/runs**; the report does not establish them as consecutive stages of one optimisation sequence. The final sign-off report records 34 setup violations in the overall view, while its register-to-register subset has WNS +0.668 ns and zero violations. Hold timing passes in the final sign-off report, but overall setup timing is **not fully closed**. Therefore, the 10 ns constraint is a target and must not be represented as fully signed off across all path groups.
+The post-route setup result (-0.077 ns) and the final sign-off setup result (-0.004 ns) are from separate reports/runs; the report does not establish them as consecutive stages of one optimisation sequence. The final sign-off report records 34 overall setup violations. Its register-to-register path group has WNS +0.668 ns and zero violations. Hold timing passes in the final sign-off report, but overall setup timing is **not fully closed**. Therefore, 100 MHz is the applied target, not a fully signed-off maximum operating frequency.
 
-See [Timing_Analysis](Timing_Analysis/) for the stage-by-stage values and notes.
+See `Timing_Analysis/README.md` for the stage-by-stage observations.
+
+## Evidence included in the supplied project archive
+
+The uploaded `RISC-V_100MHz.zip` contains screenshots for the RTL source, verification, synthesis, physical-design stages and timing. Their original filenames are indexed in `Images/README.md`. The screenshots are useful evidence of the reported work; they are distinct from the editable Verilog source files.
 
 ## Repository structure
 
@@ -95,29 +95,26 @@ See [Timing_Analysis](Timing_Analysis/) for the stage-by-stage values and notes.
 .
 ├── RTL/                 # Individual Verilog source files
 ├── TB/                  # Verilog testbench
-├── Simulation/          # Instruction-memory image / simulation inputs
+├── Simulation/          # Instruction-memory hex program
 ├── FV_Results/          # Functional-verification evidence
-├── Synthesis/            # Genus evidence and summaries
-├── Physical_Design/      # Innovus implementation evidence
-├── Timing_Analysis/      # Setup/hold timing observations
-├── Reports/              # Native tool reports, when available
-├── Constraints/          # SDC constraints, when available
-├── Images/               # Architecture and selected project images
-└── Documentation/        # Project report and references
+├── Synthesis/           # Genus synthesis evidence
+├── Physical_Design/     # Innovus implementation stages
+├── Timing_Analysis/     # Setup/hold timing observations
+├── Reports/             # Native tool reports, when available
+├── Constraints/         # Constraint evidence and SDC notes
+├── Images/              # Screenshot inventory and architecture images
+└── Documentation/       # Project report and references
 ```
 
 ## References
 
-1. Sarah L. Harris and David Money Harris, *Digital Design and Computer Architecture, RISC-V Edition*, Elsevier, 2022, Chapter 7, “Microarchitecture”, pp. 393–488.
-2. Cadence Design Systems, Genus Synthesis Solution and Innovus Implementation System tool reports and views supplied with the experiment, October 2026.
+See [Documentation/References.md](Documentation/References.md) for the academic and tool references.
 
-The RTL was adapted from faculty-recommended SystemVerilog reference material and converted into Verilog HDL for this project. The cited book is not redistributed in this repository.
+## Notes and limitations
 
-## Important repository notes
-
-- Source files are reconstructed from report screenshots; check each module against the original source before reuse.
-- The instruction-memory hex file is a placeholder until the exact original program image is recovered.
-- The native SDC and raw Cadence report files were not supplied separately; do not treat report summaries as raw tool outputs.
+- RTL source files were reconstructed from the supplied source screenshots; verify them against the original source and run them in the intended Cadence environment before reuse.
+- The supplied archive includes the instruction-memory image, now transcribed into `Simulation/riscvtest.txt`.
+- The original native SDC and complete native Genus/Innovus report files were not supplied as separate editable files.
 - Do not upload proprietary PDK files, licensed standard-cell libraries, Cadence installation files or other restricted materials.
-- The project report should be redacted before its PDF is added under `Documentation/`.
-- No open-source license is applied because source provenance and redistribution permissions need to be confirmed.
+- The public project report should be the redacted copy, not a copy containing personal identifiers.
+- No open-source licence is applied because source provenance and redistribution permissions have not been established.
