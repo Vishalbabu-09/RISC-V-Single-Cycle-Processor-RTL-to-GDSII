@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module imem (
     input wire [31:0] a,
     output wire [31:0] rd
