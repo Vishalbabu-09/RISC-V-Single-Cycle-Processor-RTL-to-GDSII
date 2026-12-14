@@ -34,7 +34,9 @@ The testbench and instruction-memory program are included as editable source fil
 
 Logic synthesis was performed in Cadence Genus. The resulting netlist was taken into Cadence Innovus for floorplanning, power planning, standard-cell placement, clock-tree synthesis, routing and final layout generation.
 
-The implementation evidence is organised by stage:
+The final layout produced by the implementation flow is shown below. The remaining screenshots are organised by stage:
+
+![Final processor layout](Physical_Design/Final_Layout/fiinal%20chip.png)
 - [Synthesis](Synthesis/README.md)
 - [Floorplanning](Physical_Design/Floorplanning/)
 - [Power planning](Physical_Design/Power_Planning/)
@@ -87,7 +89,7 @@ Physical_Design/             Innovus implementation screenshots
 Timing_Analysis/              Setup, hold and connectivity results
 Constraints/                 Clock constraint
 Reports/                     Report directory and notes
-Documentation/               Project report and references
+Documentation/               Project references and notes
 Images/                      Screenshot inventory
 ```
 
