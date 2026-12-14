@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module riscvsingle (
  input wire clk, reset,
  output wire [31:0] PC,
