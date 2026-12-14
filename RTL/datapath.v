@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module datapath (
  input wire clk, reset,
  input wire [1:0] ResultSrc,
