@@ -1,0 +1,27 @@
+# Cadence generated files and temporary data
+*.log
+*.cmd
+*.tmp
+*.bak
+*.jou
+*.db
+*.dat
+*.sdb
+*.vcd
+*.fsdb
+*.shm/
+INCA_libs/
+xcelium.d/
+.genus*
+.innovus*
+*.enc
+*.lef
+*.lib
+*.gds
+*.oas
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
