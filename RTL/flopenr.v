@@ -1,4 +1,4 @@
-timescale 1ns / 1ps
+`timescale 1ns / 1ps
 module flopenr #(parameter WIDTH = 8) (
     input wire clk, reset, en,
     input wire [WIDTH-1:0] d,
