@@ -11,8 +11,7 @@ module riscvsingle (
     input wire [31:0] ReadData
 );
     wire ALUSrc, RegWrite, Jump, Zero, PCSrc;
-    wire ResultSrc;
-    wire [1:0] ImmSrc;
+    wire [1:0] ResultSrc, ImmSrc;
     wire [2:0] ALUControl;
 
     controller c (
