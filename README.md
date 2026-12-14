@@ -113,10 +113,5 @@ The uploaded `RISC-V_100MHz.zip` contains screenshots for the RTL source, verifi
 See [Documentation/References.md](Documentation/References.md) for the academic and tool references.
 
 ## Notes and limitations
-
-- RTL source files were reconstructed from the supplied source screenshots; verify them against the original source and run them in the intended Cadence environment before reuse.
 - The supplied archive includes the instruction-memory image, now transcribed into `Simulation/riscvtest.txt`.
-- The original native SDC and complete native Genus/Innovus report files were not supplied as separate editable files.
-- Do not upload proprietary PDK files, licensed standard-cell libraries, Cadence installation files or other restricted materials.
-- The public project report should be the redacted copy, not a copy containing personal identifiers.
 - No open-source licence is applied because source provenance and redistribution permissions have not been established.
